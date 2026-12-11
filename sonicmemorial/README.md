@@ -112,3 +112,12 @@ number is no longer shown.
 **Transcripts:** none. No page on the site contains the word "transcript", and no recording has a text version.
 
 Matomo (`stats.rrchnm.org`, site 102) and the RRCHNM static-copy banner were already on the live pages.
+
+## Site menu
+
+On the live site the lesson modules, feature stories (Fresh Kills, Mohawk ironworkers, Radio Row, stewardesses,
+artists), their slide pages, the About subpages, the audio help and a few others opened in pop-up windows, so they
+have no site navigation. In this copy they open as ordinary pages, which left no way back. These 71 pages now carry
+a `<nav class="sm-sitenav">` bar under the RRCHNM banner (home, Sonic Browser, Stories, About, For Educators,
+Timeline), styled in `a11y.css`; its links have `class="sm-nav"` so the cream-page link colour rule leaves them
+orange on the navy bar.

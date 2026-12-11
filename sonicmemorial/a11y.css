@@ -52,3 +52,10 @@ a:not(:has(img)):has(+ br), br + a:not(:has(img)) { display: inline-block; }
   img { height: auto; }
   #sm-banner-wrap { padding: 0 8px; }
 }
+
+/* Site menu added to pages that had none (feature, lesson and slide pages opened in pop-ups on the live site).
+   Its links carry class="sm-nav" so the cream-page link rule above, which skips classed links, leaves them alone. */
+.sm-sitenav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 8px 14px; background: #012666; border-bottom: 1px solid #3a5aa8; font: bold 13px/24px Arial, Helvetica, sans-serif; }
+.sm-sitenav a, .sm-sitenav a:visited { color: #FF9933; text-decoration: none; }
+.sm-sitenav a:first-child, .sm-sitenav a:first-child:visited { color: #ffffff; }
+.sm-sitenav a:hover, .sm-sitenav a:focus { text-decoration: underline; }

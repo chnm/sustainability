@@ -93,8 +93,13 @@ The archive's "Contact" field is not used.
 Rebuild with `uv run --with pyyaml python scripts/sonicmemorial_sonic_browser.py <911digitalarchive checkout>
 sonicmemorial` (a checkout of chnm/911digitalarchive; the script downloads the media).
 
-The browser is mouse-only and can't be used with a keyboard or screen reader. The pages note this and point to
-the stories and lessons for educators, where the site's own recordings play in ordinary audio players.
+The browser is mouse-only and can't be used with a keyboard or screen reader. Its accessible alternative is
+`public/sm_recordings.html`, which the same script writes: all 199 recordings with ordinary audio players,
+grouped by source type (voicemails, interviews, archival recordings, radio, music), each with its description,
+photos, topics and a link to its item in the September 11 Digital Archive, plus a topic index in `<details>`
+lists. The browser page and `sm_detector.html` link to it. The archive has no photo descriptions, so the 103
+photos start with `alt=""`; fill them with the alt-text tool (without `--keep-empty`, which would skip them).
+Rebuilding the page keeps alt text already written.
 
 ## Contributions
 

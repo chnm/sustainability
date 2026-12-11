@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonic Browser | The Sonic Memorial Project</title>
+<link rel="stylesheet" href="../styles.css" type="text/css">
+<link rel="stylesheet" href="../a11y.css" type="text/css">
+<style>
+  .sb-stage { width: 100%; max-width: 720px; aspect-ratio: 720 / 400; background: #0b2366; }
+  .sb-stage ruffle-player { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body bgcolor="#012666" text="#FFFFFF" link="#FF9933" vlink="#FF9933">
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="notice" style="font-size: 12px; display: flex; align-items: center; background-color: #f8f8f8; padding: 10px; border: 1px solid #ddd; margin-bottom: 0;">
+    <a href="https://rrchnm.org" target="_blank" rel="noopener"><img src="../images/nav/rrchnm_logo.png" alt="RRCHNM Logo" style="height: 30px; margin-right: 15px;"/></a>
+    <div>This is a static copy of the final website maintained by the <a href="https://rrchnm.org" target="_blank" rel="noopener">Roy Rosenzweig Center for History and New Media</a>.</div>
+</div>
+<div class="sm-page">
+<p><a href="../index.html"><img src="../images/sub_logo.gif" width="291" height="21" alt="The Sonic Memorial Project home"></a></p>
+<h1 id="content" tabindex="-1">Sonic Browser</h1>
+<p>The Sonic Browser was built for the Sonic Memorial Project in 2002–2004 by dotsperinch and Picture Projects.
+It runs here in Ruffle, a Flash emulator. Its sounds are the 199 recordings the project marked for the browser,
+from the Sonic Memorial archive now kept in the <a href="https://911digitalarchive.org/">September 11 Digital
+Archive</a>. The links between related sounds did not survive and are rebuilt from the recordings' shared keywords.</p>
+<p>Move toward the edges of the browser to travel, point at a line to see its title, and click it to listen.
+The browser needs a mouse; the recordings also play in the project's <a href="../stories.html">stories</a> and
+<a href="../educators.html">lessons for educators</a>.</p>
+<div class="sb-stage" id="player" role="region" aria-label="Sonic Browser (Flash, mouse only)"></div>
+<p><a href="../index.html">Back to the Sonic Memorial home page</a></p>
+</div>
+<script src="ruffle/ruffle.js"></script>
+<script>
+  const here = (p) => new URL(p, location.href).href;
+  window.RufflePlayer = window.RufflePlayer || {};
+  window.RufflePlayer.config = {
+    autoplay: "on", unmuteOverlay: "visible", letterbox: "on", logLevel: "warn",
+    // The SWF asks the original server for its data (init.jsp, su2xml.jsp) and photos.
+    // Answer from static files built by scripts/sonicmemorial_sonic_browser.py.
+    urlRewriteRules: [
+      [/^https?:\/\/(www\.)?sonicmemorial\.org(:9011)?\/init\.jsp.*$/, here("sonic-data/sounds.xml")],
+      [/^https?:\/\/(www\.)?sonicmemorial\.org(:9011)?\/sonic\/maxsu50__maxrel4\.xml$/, here("sonic-data/sounds.xml")],
+      [/^https?:\/\/(www\.)?sonicmemorial\.org(:9011)?\/su2xml\.jsp\?su_id=(\d+)$/, here("sonic-data/su/$3.xml")],
+      [/^https?:\/\/(www\.)?sonicmemorial\.org(:9011)?\/sonic-media\/(.+)$/, here("sonic-media/$3")],
+    ],
+  };
+  window.addEventListener("DOMContentLoaded", () => {
+    const p = window.RufflePlayer.newest().createPlayer();
+    document.getElementById("player").appendChild(p);
+    // Ruffle's on-screen-keyboard input is aria-hidden but focusable; the SWF never reads keys.
+    p.shadowRoot?.getElementById("virtual-keyboard")?.setAttribute("tabindex", "-1");
+    p.load({ url: "sm_browser.swf" });
+  });
+</script>
+</body>
+</html>

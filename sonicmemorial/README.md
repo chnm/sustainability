@@ -62,8 +62,45 @@ the `.mp3` files exist on the server and were fetched with `wget -x -nH`.
 | MP3 recordings (`audio/`, `artists/audio/`, `freshkills/audio/`, `edu_audio/*/`) | 101 files, 86 MB, 213 min | Saved. All MPEG-1/2 layer III, playable natively. Opened through `assetsWindow()`, a pop-up that `document.write`s an `<EMBED>`. |
 | MP3 links that 404 | 6 | Lost on the live server; not in the Wayback Machine (checked 2026-11-17). |
 | RealAudio (`.ram`/`.rm`) | 21 unique links on 6 pages | All dead: `stream.realimpact.net` and `real20.audiovideoweb.com` no longer resolve; `www.npr.org/ramfiles/…` return 404. Not recoverable. |
-| Flash | 1: the Sonic Browser (`sm_browser.swf`, Flash 6) | `sm_detector.html` sends visitors to `public/sm_browser.html`, which 404s. The SWF survives in the Wayback Machine (2017-05-02, 271 KB), but it loads its sounds from `init.jsp`/`su2xml.jsp` on the dead server. Not recoverable. |
-| JSP archive (`archive.jsp`, `add_story_sound.jsp`, `contact_us.jsp`) | 3 | The server sends the JSP source unexecuted, so the searchable archive of contributed sounds is gone. |
+| Flash | 1: the Sonic Browser (`sm_browser.swf`, Flash 6) | Recovered from the Wayback Machine (2017-05-02, 271 KB) and running again in Ruffle; see [Sonic Browser](#sonic-browser). |
+| JSP archive (`archive.jsp`, `add_story_sound.jsp`, `contact_us.jsp`) | 3 | The server sends the JSP source unexecuted, so the searchable archive is gone from this site. The contributed recordings survive in the September 11 Digital Archive (below). |
+
+## Sonic Browser
+
+`public/sm_browser.html` runs the original `sm_browser.swf` in [Ruffle](https://ruffle.rs) 0.8.0, served from
+`public/ruffle/` (MIT/Apache-2.0; `ruffle.js` and its two WebAssembly builds, the second a fallback for older
+browsers). `sm_detector.html`, which the site's nine Sonic Browser links point to, explains it and links to it.
+
+The SWF loaded its data from the original server: `init.jsp?maxsu=50&maxrel=4` (falling back to
+`/sonic/maxsu50__maxrel4.xml`) for the list of sounds, `su2xml.jsp?su_id=N` for one sound's details, and photos
+from the same host. Wayback captured none of it. Ruffle's `urlRewriteRules` in the page send those requests to
+static files instead:
+
+| file | stands in for |
+|------|---------------|
+| `public/sonic-data/sounds.xml` | `init.jsp`: `<sounds><su id uri duration="h:mm:ss" rel_sounds="id,…" keywords="k,…"><title/></su>…</sounds>` |
+| `public/sonic-data/su/<id>.xml` | `su2xml.jsp`: `<su><description/><associated_asset asset_type asset_uri/>…</su>` (photos: `.jpg`, up to three) |
+| `public/sonic-media/<id>.mp3`, `<id>-<n>.jpg` | the recordings and photos (138 MB) |
+
+The formats were read from the SWF's ActionScript. The recordings are the Sonic Memorial archive itself, which
+was moved in 2014 into the [September 11 Digital Archive](https://911digitalarchive.org/collections/266/)
+(collection 266: 826 items, 1,017 MP3s). The browser uses the 199 items the archive marks "Is Browsable" (one
+more is radio-only and is left out; 13 have permission "unknown"). Titles, descriptions, durations and keywords
+come from the archive; the original links between related sounds were not kept, so `rel_sounds` lists the four
+sounds sharing the most keywords. The media is copied here because 911digitalarchive.org sends no CORS headers.
+The archive's "Contact" field is not used.
+
+Rebuild with `uv run --with pyyaml python scripts/sonicmemorial_sonic_browser.py <911digitalarchive checkout>
+sonicmemorial` (a checkout of chnm/911digitalarchive; the script downloads the media).
+
+The browser is mouse-only and can't be used with a keyboard or screen reader. The pages note this and point to
+the stories and lessons for educators, where the site's own recordings play in ordinary audio players.
+
+## Contributions
+
+The Sonic Memorial Phone Line and the upload form closed long ago, and the September 11 Digital Archive
+stopped taking contributions in October 2021. `add.html`, `index.html` and `about.html` say so, and the phone
+number is no longer shown.
 | Windows Media, QuickTime, Shockwave | 0 | None referenced. |
 | Press kit (`press/images/*.zip`, `*.sit`) | 22 | Saved. TIFF photos with `captions.txt`, PICT Sonic Browser screenshots, EPS logos. |
 

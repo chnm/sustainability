@@ -1,0 +1,29 @@
+# Legacy Omeka URL repair. The export saved every page with .html appended
+# (/items/show/4425 became items/show/4425.html), and saved each listing page
+# under a filename that keeps its query string (/items/browse?tags=Peru became
+# items/browse?tags=Peru.html). Links indexed or cited before the migration use
+# the old forms.
+#
+# Caddy runs `redir` in file order, so the query rule must stay above the
+# generic one.
+
+# Listing pages with a query string: /items/browse?collection=1&page=2,
+# /items/browse?tags=Peru, /items/map?page=3. {query} is the raw query, and
+# %3F is how the exported pages link to these files, so the file server decodes
+# the target back to the captured filename. Queries the crawl never captured
+# (feeds, sorting, search) land on a 404, as the old site's would now.
+@listing_query {
+    path /items/browse /items/map
+    expression {query} != ""
+}
+redir @listing_query {path}%3F{query}.html 301
+
+# Everything else without an extension: /items/show/4425, /collections/show/1,
+# /about, /items/browse. /files/* is excluded because Omeka's media are served
+# from object storage, not from the export.
+@needs_html {
+    not path *.*
+    not path */
+    not path /files/*
+}
+redir @needs_html {path}.html 301

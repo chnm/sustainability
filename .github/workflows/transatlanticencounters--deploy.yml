@@ -16,5 +16,5 @@ jobs:
     with:
       context_root: "transatlanticencounters"
       website-devl-fqdn: "transatlaenc.dev.chnm.gmu.edu"
-      website-prod-fqdn: "transatlaenc.dev.chnm.gmu.edu"
+      website-prod-fqdn: "transatlanticencounters.rrchnm.org"
       runner_labels: '["self-hosted","IncusOS"]'

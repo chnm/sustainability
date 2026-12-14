@@ -73,7 +73,21 @@ def fix_all_pages(text: str) -> str:
     return re.sub(r"<html(?![^>]*\blang=)([^>]*)>", r'<html lang="en"\1>', text, count=1)
 
 
+SLICK_CSS = '    <link href="https://cdn.jsdelivr.net/jquery.slick/1.5.9/slick.css" media="all" rel="stylesheet" type="text/css" >\n'
+SLICK_JS = '<script type="text/javascript" src="https://cdn.jsdelivr.net/jquery.slick/1.5.9/slick.min.js"></script>\n'
+SLICK_INIT = re.compile(
+    r'<script type="text/javascript">\s*//<!--\s*jQuery\(document\)\.ready\(function\(\)\{\s*'
+    r'jQuery\("#featured"\)\.slick\(\{.*?\}\);\s*\}\);\s*//-->\s*</script>\n',
+    re.S,
+)
+
+
 def fix_home(text: str) -> str:
+    # 4.1.2: the featured-items carousel is empty (no item is featured), but Slick still
+    # turned #featured into an unnamed, zero-width role="listbox". Drop the carousel and
+    # its two jsDelivr includes; the empty #featured div stays and renders nothing.
+    text = text.replace(SLICK_CSS, "").replace(SLICK_JS, "")
+    text = SLICK_INIT.sub("", text)
     # Each home-page tile is an image link and a text link to the same page. The image
     # links had misleading or empty names (an artist's name, or nothing); hide them from
     # the keyboard and screen readers and leave the text link as the one way in.
@@ -185,6 +199,10 @@ def selfcheck() -> None:
     home = '<div id="grid-1-2" class="col-4"><a href="x"><img src="p.jpg" alt="Diego Rivera" /></a>'
     assert fix_home(home) == '<div id="grid-1-2" class="col-4"><a href="x" tabindex="-1" aria-hidden="true"><img src="p.jpg" alt="" /></a>'
     assert fix_home(fix_home(home)) == fix_home(home)
+    slick = (SLICK_CSS + SLICK_JS + '<script type="text/javascript">\n    //<!--\n    \n'
+             '    jQuery(document).ready(function(){\n      jQuery("#featured").slick({\n'
+             '        dots: true\n      });\n    });\n    //-->\n</script>\n<p>kept</p>')
+    assert fix_home(slick) == "<p>kept</p>" and fix_home(fix_home(slick)) == "<p>kept</p>"
     c = '<img class="floatLeft" src="images/shook.jpg" width="150px">'
     assert fix_contact(c) == '<img class="floatLeft" src="images/shook.jpg" alt="Beth Shook" width="150px">'
     assert fix_contact(fix_contact(c)) == fix_contact(c)

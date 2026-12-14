@@ -18,6 +18,11 @@
 }
 redir @listing_query {path}%3F{query}.html 301
 
+# Omeka's site search is now Pagefind's search.html, which reads ?query= the
+# same way, so an old /search?query=... keeps its terms. Omeka's other
+# parameters (query_type, record_types[]) are ignored there.
+redir /search /search.html?{query} 301
+
 # Everything else without an extension: /items/show/4425, /collections/show/1,
 # /about, /items/browse. /files/* is excluded because Omeka's media are served
 # from object storage, not from the export.

@@ -331,7 +331,7 @@ a,
 </div>
 
             <div id="search-container" role="search">
-                                <form id="search-form" name="search-form" role="search" class="closed" action="https://transatlanticencounters.rrchnm.org/search" method="get">    <input type="text" name="query" id="query" value="" title="Search" placeholder="Search">            <input type="hidden" name="query_type" value="keyword" id="query_type">                <input type="hidden" name="record_types[]" value="Item" id="record_types">                <input type="hidden" name="record_types[]" value="File" id="record_types">                <input type="hidden" name="record_types[]" value="Collection" id="record_types">                <input type="hidden" name="record_types[]" value="SimplePagesPage" id="record_types">                <button name="submit_search" id="submit_search" type="submit" value="Search">Search</button></form>                                <button type="button" class="search-toggle" title="Toggle search"></button>
+                                <form id="search-form" name="search-form" role="search" class="closed" action="../../search.html" method="get">    <input type="text" name="query" id="query" value="" title="Search" placeholder="Search">                <button name="submit_search" id="submit_search" type="submit" value="Search">Search</button></form>                                <button type="button" class="search-toggle" title="Toggle search"></button>
             </div>
 
 
@@ -366,12 +366,12 @@ a,
             
         </header>
 
-        <article id="content" role="main">
+        <article id="content" role="main" data-pagefind-body data-pagefind-filter="type:Item">
 
             
 <h1>Monsegur, Raúl</h1>
 
-    <ul id="itemfiles" class="solo">
+    <ul id="itemfiles" class="solo" data-pagefind-ignore="all">
                                         <li 
             data-src="https://transatlanticencounters.rrchnm.org/files/original/eb40ad7396a900ab1f3b11bfdbcb6b19.png" 
             data-thumb="https://transatlanticencounters.rrchnm.org/files/square_thumbnails/eb40ad7396a900ab1f3b11bfdbcb6b19.jpg" 
@@ -419,7 +419,7 @@ a,
 <!-- If the item belongs to a collection, the following creates a link to that collection. -->
 <div id="collection" class="element">
     <h3>Collection</h3>
-    <div class="element-text"><p><a href="../../collections/show/1.html">Latin American Artists in Paris</a></p></div>
+    <div class="element-text"><p><a data-pagefind-filter="collection" href="../../collections/show/1.html">Latin American Artists in Paris</a></p></div>
 </div>
 
 <!-- The following prints a list of all tags associated with the item -->

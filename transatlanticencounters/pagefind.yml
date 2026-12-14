@@ -1,0 +1,14 @@
+# Pagefind static-search configuration for the transatlanticencounters.rrchnm.org
+# archive. The site is served from this directory, so `site` is ".".
+#
+# Only pages carrying `data-pagefind-body` are indexed:
+# scripts/transatlanticencounters_search.py adds it to the item pages, the two
+# collections and the about, bibliography and contact pages. Listings, tag
+# pages, the maps and the search pages themselves are left out.
+#
+# The index is COMMITTED: the deploy pipeline only copies files, there is no
+# build step. Rebuild it after any content change, and after the script, from
+# an empty pagefind/ (Pagefind never deletes its earlier output):
+#
+#     rm -rf pagefind && npx -y pagefind@1.5.2
+site: "."
